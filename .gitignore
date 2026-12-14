@@ -1,0 +1,18 @@
+# Entorno y secretos
+.env
+*.key
+*.pem
+*.crt
+
+# Archivos temporales y de sistema
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Entregable ZIP si se genera dentro del directorio de trabajo
+*.zip
+
+# Salidas locales de escaneos o pruebas temporales
+trivy-report.*

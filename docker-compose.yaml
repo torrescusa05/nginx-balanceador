@@ -58,7 +58,7 @@ services:
       DB_NAME: ${MARIADB_DATABASE}
       DB_USER: ${MARIADB_USER}
       DB_PASS: ${MARIADB_PASSWORD}
-    # Mínimo privilegio
+   # Mínimo privilegio
     cap_drop:
       - ALL
     security_opt:
@@ -123,6 +123,7 @@ services:
     # Volumen creado para garantizar la persistencia de los registros
     volumes:
       - mariadb_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     # Mínimo privilegio manteniendo solo las capabilities que necesite MariaDB
     cap_drop:
       - ALL

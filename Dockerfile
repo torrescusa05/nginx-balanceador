@@ -30,6 +30,7 @@ RUN apt-get update \
     && sed -i 's/:80>/:8081>/' /etc/apache2/sites-available/000-default.conf \
     && sed -i 's/ServerTokens OS/ServerTokens Prod/' /etc/apache2/conf-available/security.conf \
     && sed -i 's/ServerSignature On/ServerSignature Off/' /etc/apache2/conf-available/security.conf \
+    && rm -f /var/www/html/index.html \
     && rm -rf /var/lib/apt/lists/*
 
 # Copiar código de la aplicación y ajustar permisos restrictivos a usuario no root

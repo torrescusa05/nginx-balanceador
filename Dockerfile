@@ -57,4 +57,4 @@ HEALTHCHECK --interval=10s --timeout=3s --start-period=10s --retries=3 \
 
 # CMD: proceso principal (PID 1) del contenedor.
 # -D FOREGROUND → Apache se queda en primer plano en vez de daemonizar.
-CMD ["apache2ctl", "-D", "FOREGROUND"]
+CMD ["sh", "-c", "mkdir -p /tmp/apache2 /tmp/lock/apache2 && exec /usr/sbin/apache2 -DFOREGROUND"]

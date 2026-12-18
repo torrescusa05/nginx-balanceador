@@ -20,6 +20,9 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # Limpiar caché en la misma capa y cambiar el puerto de escucha al 8081 para que el usuario
 # www-data tenga permisos para iniciar el puerto y lo lea la configuración virtual de Apache2.
 RUN apt-get update \
+    # Actualizamos el sistema para que contengan los parches de seguridad mas recientes
+    # CVE-2026-150246 y paquetes dpkg.
+    && apt-get upgrade -y \ 
     && apt-get install -y --no-install-recommends \
         apache2 \
         php \

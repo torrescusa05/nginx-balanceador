@@ -3,7 +3,9 @@ services:
   # 1. CAPA DE ENTRADA Y BALANCEO NGINX #
   # ----------------------------------- #
   nginx:
-    image: nginx:1.27-alpine
+    # Versión con parches de seguridad establecidos, siendo la más reciente
+    # pero se queda fija para evitar conflicto de versiones en el futuro.
+    image: nginx:1.30.9-alpine
     container_name: nginx-lb
     # Único puerto expuesto, recogido desde .env
     ports:
@@ -110,7 +112,12 @@ services:
   # 3. CAPA DE DATOS                    #
   # ----------------------------------- #
   mariadb:
-    image: mariadb:11.4
+    # Versión con parches de seguridad establecidos, siendo la más reciente
+    # pero se queda fija para evitar conflicto de versiones en el futuro.
+    build:
+      context: .
+      dockerfile: Dockerfile.mariadb
+    user: "999:999"
     container_name: mariadb-db
     # Sin puertos abiertos, únicamente conectada a la red_backend
     networks:

@@ -1,0 +1,9 @@
+# Versión e imagen de referencia para la configuración
+FROM mariadb:13.1.2
+
+# Actualización para que Ubuntu recoja los parches y 
+# eliminamos el ejecutable de gosu.
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/* \
+    && rm -f /usr/local/bin/gosu
